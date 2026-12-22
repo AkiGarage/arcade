@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#0b0a0e">
 <meta name="color-scheme" content="dark">
 <title>Pure-Code 3D WebGL Arcade</title>
-<meta name="description" content="すべてコードで描く3Dゲームの遊び場。第1弾は、硝子の玉で鐘を鳴らす立体からくりパズル『Glass & Brass: Orbital Forge』。">
+<meta name="description" content="すべてコードで描く3Dゲームの遊び場。魔王と斬り結ぶ『黒曜の聖堂』と、硝子の玉で鐘を鳴らす『Glass & Brass: Orbital Forge』。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pure-Code 3D WebGL Arcade">
 <meta property="og:description" content="すべてコードで描く3Dゲームの遊び場。開いた瞬間から、スマホでもPCでも遊べます。">
 <meta property="og:url" content="https://akigarage.github.io/arcade/">
-<meta property="og:image" content="https://akigarage.github.io/arcade/orbital-forge/cover.jpg">
+<meta property="og:image" content="https://akigarage.github.io/arcade/obsidian-sovereign/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <style>
@@ -42,8 +42,8 @@ a:focus-visible,video:focus-visible{outline:2px solid var(--brass-hi);outline-of
 
 .game{display:grid;gap:14px;margin-top:12px}
 h1,h2{font-family:var(--mincho);font-weight:600;line-height:1.25;text-wrap:balance}
-h1{font-size:clamp(27px,7.4vw,54px);color:var(--ink)}
-h1 span{display:block}
+.game h1,.game h2{font-size:clamp(27px,7.4vw,54px);color:var(--ink)}
+.game h1 span,.game h2 span{display:block}
 .state{color:var(--brass);font-size:13px;line-height:1.5}
 .lead{color:var(--dim);max-width:34em}
 
@@ -75,22 +75,18 @@ video:fullscreen{object-fit:contain;border-radius:0}
 }
 .links small{color:var(--dim);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
 
-.next{
-  display:grid;grid-template-columns:84px 1fr;gap:6px 18px;align-items:center;margin-top:34px;padding:20px 18px;
-  border:1px solid var(--edge);border-radius:10px;background:linear-gradient(116deg,var(--slab) 0 58%,#1b1821 58% 81%,var(--slab) 81%);
-}
-.next svg{width:84px;height:84px;display:block}
-.next h2{font-size:clamp(19px,5vw,28px)}
-.next h2 span{display:block}
-.next .en{font-size:.62em;letter-spacing:.06em;color:var(--dim);font-weight:400;margin-top:3px}
-.next p.info{grid-column:1/-1;margin-top:8px;color:var(--dim);font-size:14px;line-height:1.7}
-.next code{font:inherit;color:var(--ink);overflow-wrap:anywhere}
+.game.more{margin-top:48px;padding-top:34px;border-top:1px solid var(--edge)}
+.game .en{font-size:.4em;letter-spacing:.08em;color:var(--dim);font-weight:400;margin-top:8px}
+/* the cathedral's film is framed in lead and stained glass */
+.film.glass{background:linear-gradient(145deg,#8fb4e8,#2b3f8c 26%,#6d3f9c 50%,#7c1f2e 74%,#d9a15a)}
+.foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--edge)}
+.foot a{display:inline-block;padding:8px 2px}
 
 @media (hover:hover){.play:hover{filter:brightness(1.07)}.links a:hover{color:var(--brass-hi)}}
 @media (min-width:760px){
   body{padding-top:26px;padding-bottom:56px}
   .site{font-size:13px}
-  h1{font-size:clamp(34px,4.7vw,54px)}
+  .game h1,.game h2{font-size:clamp(32px,4.2vw,50px)}
   .site span{display:inline}
   .game{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(32px,5vw,72px);row-gap:0;margin-top:26px;align-items:start}
   .game>:not(figure){grid-column:1}
@@ -99,10 +95,7 @@ video:fullscreen{object-fit:contain;border-radius:0}
   .lead{margin-top:18px;font-size:16px}
   .play{margin-top:28px;justify-self:start;padding:12px 30px}
   .links{margin-top:28px}
-  .next{grid-template-columns:132px 1fr;gap:4px 30px;padding:26px 30px;margin-top:48px}
-  .next svg{width:132px;height:132px;grid-row:1/3}
-  .next h2{align-self:end}
-  .next p.info{grid-column:2;align-self:start}
+  .game.more{margin-top:72px;padding-top:56px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -112,10 +105,35 @@ video:fullscreen{object-fit:contain;border-radius:0}
   <header class="site">Pure-Code 3D WebGL Arcade<span> ｜ 画像素材を使わず、コードだけで描く3Dゲーム</span></header>
 
   <main>
-    <section class="game" aria-labelledby="g1">
+    <section class="game" aria-labelledby="g2">
+      <div>
+        <p class="state">第2弾 完成・公開中</p>
+        <h1 id="g2"><span>黒曜の聖堂：</span><span>魔王マルファス討伐戦</span><span class="en">OBSIDIAN SOVEREIGN</span></h1>
+      </div>
+      <figure>
+      <div class="film glass">
+        <video controls playsinline preload="metadata" poster="./obsidian-sovereign/poster.jpg" aria-label="黒曜の聖堂の18秒プレイ動画">
+          <source src="./obsidian-sovereign/showcase_3x4_60fps_sound.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption>音が出ます。再生時の通信量は約47MB</figcaption>
+      </figure>
+      <a class="play" href="./obsidian-sovereign/">
+        <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z" fill="currentColor"/></svg>
+        ゲーム本体をフル画面で遊ぶ
+      </a>
+      <p class="lead">刃が届く瞬間に弾き、体勢を崩して斬り込む。三つの姿に変わる魔王との、一騎打ちの剣戟です。スマホは指一本、PCはマウスとキーで、開いてすぐ戦えます。</p>
+      <ul class="links">
+        <li><a href="./obsidian-sovereign/showcase_3x4_60fps_sound.mp4">18秒プレイ動画（音あり）<small>MP4 47MB</small></a></li>
+        <li><a href="./obsidian-sovereign/showcase_3x4_60fps_silent.mp4">18秒プレイ動画（無音）<small>MP4 46MB</small></a></li>
+        <li><a href="./obsidian-sovereign/result_card_master.png">称号カード見本<small>PNG 3.2MB</small></a></li>
+      </ul>
+    </section>
+
+    <section class="game more" aria-labelledby="g1">
       <div>
         <p class="state">第1弾 v1.1 完成・公開中</p>
-        <h1 id="g1"><span>Glass &amp; Brass:</span><span>Orbital Forge</span></h1>
+        <h2 id="g1"><span>Glass &amp; Brass:</span><span>Orbital Forge</span></h2>
       </div>
       <figure>
       <div class="film">
@@ -136,22 +154,8 @@ video:fullscreen{object-fit:contain;border-radius:0}
         <li><a href="./orbital-forge/result_card_master.png">称号カード見本<small>PNG 2.6MB</small></a></li>
       </ul>
     </section>
-
-    <section class="next" aria-labelledby="g2">
-      <svg viewBox="-50 -50 100 100" fill="none" stroke="#8a6528" stroke-width="1.1" aria-hidden="true">
-        <defs><g id="p"><path d="M0-15C7-22 8-32 0-41C-8-32-7-22 0-15Z"/><circle cx="0" cy="-31" r="2.6"/></g>
-        <g id="q"><use href="#p"/><use href="#p" transform="rotate(30)"/><use href="#p" transform="rotate(60)"/></g></defs>
-        <circle r="48"/><circle r="44.5" stroke-width=".6"/>
-        <use href="#q"/><use href="#q" transform="rotate(90)"/><use href="#q" transform="rotate(180)"/><use href="#q" transform="rotate(270)"/>
-        <circle r="13"/><path d="M0-9L5 0L0 9L-5 0Z" fill="#c8402f" stroke="none"/>
-      </svg>
-      <div>
-        <p class="state">本命第2弾 制作中</p>
-        <h2 id="g2"><span>黒曜の聖堂：</span><span>魔王マルファス討伐戦</span><span class="en">OBSIDIAN SOVEREIGN</span></h2>
-      </div>
-      <p class="info">最終シェーダ仕上げ＆18秒動画レンダリング中。完成次第 <code>/arcade/obsidian-sovereign/</code> に自動追加します。</p>
-    </section>
   </main>
+  <footer class="site foot">使用ライブラリと書体の利用条件：<a href="./obsidian-sovereign/THIRD_PARTY_LICENSES.txt">黒曜の聖堂</a>・<a href="./orbital-forge/THIRD_PARTY_LICENSES.txt">Orbital Forge</a></footer>
 </div>
 </body>
 </html>
